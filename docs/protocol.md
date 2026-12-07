@@ -45,7 +45,7 @@ Header little-endian (12 byte):
 | height | u16 | ≤ `hmax` dell'hello; se > `h` il dispositivo fa scroll verticale |
 | format | u8 | **1 = 1 bpp** (obbligatorio). 4 = 4 bpp grigio (riservato, non usato in v1) |
 | comp | u8 | 0 nessuna, 1 zlib (con header zlib, decompresso con `tinfl` della ROM) |
-| reserved | u16 | 0 |
+| reserved | u8 | 0 (offset 11; i dati iniziano all'offset 12, contato dopo il byte di tipo 0x02) |
 
 Formato 1 bpp: righe allineate al byte, MSB = pixel più a sinistra, **bit 1 = nero (inchiostro)**,
 bit 0 = bianco. Il telefono rende la carta (WebView con CSS del modello + MathJax) su sfondo
