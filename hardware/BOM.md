@@ -39,3 +39,43 @@ Le spedizioni non sono incluse. Totale indicativo: **55–70 €**.
 - **AnkiWeb diretto via Wi-Fi scartato**: il protocollo di sync di AnkiWeb richiede l'intera
   collezione SQLite e lo scheduler di Anki; non è realistico su un microcontrollore. Passare da
   AnkiDroid è robusto e lascia ad Anki lo scheduling vero (FSRS/SM-2).
+
+## Comprare tutto su AliExpress
+
+Non ho potuto aprire AliExpress per controllare inserzioni e prezzi esatti: i link e i prezzi qui
+sotto sono **ricerche e stime da verificare**, non inserzioni controllate. Per ogni pezzo c'è
+cosa controllare nell'inserzione prima di comprare.
+
+| Componente | Cerca su AliExpress | Controlla nell'inserzione | Stima |
+|---|---|---|---|
+| XIAO ESP32-S3 **Plus** | `Seeed XIAO ESP32S3 Plus` | Che sia la **Plus** (16 MB flash, piazzole D11–D19 sul retro), meglio dallo store ufficiale Seeed. Se trovi solo la XIAO ESP32-S3 normale, vedi il ripiego sotto. | 9–14 € |
+| Display GDEY037T03 | `GDEY037T03` oppure `3.7 inch e-paper 416x240 black white` | Codice esatto **GDEY037T03**, bianco/nero, 416×240, driver **UC8253**, flat 24 pin. **Non** GDEY037Z03 (rosso), F51 (4 colori) né il Waveshare 3.7" 480×280 (driver diverso). Ideale lo store ufficiale Good Display. | 12–20 € |
+| Adattatore DESPI-C02 | `DESPI-C02` | Codice esatto **DESPI-C02**, 24 pin, stesso venditore del display se possibile (spesso c'è il bundle "display + DESPI-C02"). | 5–9 € |
+| LiPo 503450 | `503450 lipo 1000mAh` | Misure **5×34×50 mm**, 3,7 V, **con circuito di protezione (PCM)**, cavi saldati. Evita i 603450 (6 mm) se non vuoi ingrossare la scocca. | 4–8 € |
+| Tasti 12×12 | `tactile switch 12x12x4.3` | Altezza **4,3 mm** (la scocca è disegnata su questa); 4 pin THT. Lotti da 10–20 pezzi. | 1–3 € |
+| Tasti 6×6 | `tactile switch 6x6x4.3` | Altezza **4,3 mm**, 4 pin THT. Lotti da 20–100. | 1–2 € |
+| Millefori | `perfboard 2.54 single side` | Passo 2,54 mm; la tagli tu a 71×15 mm. | 1–3 € |
+| Interruttore a slitta | `SS12D00G3` | Corpo ~8,5×3,5 mm, leva 4 mm, 3 pin. | 1–2 € (lotto) |
+| Resistenze 220 kΩ | `resistor kit 1/4W` | Kit assortito (contiene 220k); utile per il futuro. | 2–4 € |
+| Condensatore 100 nF | `ceramic capacitor 104 kit` | Codice "104" = 100 nF. | 1–3 € |
+| Filo 30 AWG | `30AWG silicone wire` | Silicone, 5–6 colori. | 3–6 € |
+| Viti M2×6 | `M2x6 self tapping screw` | Autofilettanti (testa piatta o tonda), non a macchina. | 1–2 € |
+| Nastro Kapton | `kapton tape 10mm` | | 1–3 € |
+| Multimetro | `digital multimeter` | Uno base con prova continuità (bip) va benissimo. | 8–15 € |
+
+Totale stimato su AliExpress: **50–90 €**, a seconda del multimetro e dei lotti.
+Le spedizioni verso l'Italia di solito sono gratuite o di pochi euro sopra una soglia, con tempi di
+1–3 settimane: anche questi sono da verificare sul momento.
+
+### Se la XIAO ESP32-S3 Plus non si trova
+
+Va bene anche la **XIAO ESP32-S3** normale (stesse dimensioni, stessa scocca), con tre differenze:
+
+- compila e carica il firmware con l'ambiente `xiao_esp32s3` invece di `xiao_esp32s3_plus`;
+- la normale non ha il pin per leggere la batteria (i suoi 11 pin sono tutti occupati da display e
+  tasti): imposta `#define PIN_VBAT -1` in `firmware/src/config.h` e non montare il partitore. La
+  percentuale della batteria non verrà mostrata;
+- ha 8 MB di flash (circa 700 carte invece di circa 2000) e carica a 50 mA (circa il doppio del tempo).
+
+Evita invece le "ESP32-S3 SuperMini" generiche: misure e pin diversi, quindi andrebbero cambiati
+scocca e firmware.
