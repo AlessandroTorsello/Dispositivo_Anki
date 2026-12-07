@@ -1,0 +1,28 @@
+name: Firmware build
+on:
+  push:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/platformio.ini') }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install platformio
+      - run: pio run -d firmware -e xiao_esp32s3_plus
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-xiao_esp32s3_plus
+          path: |
+            firmware/.pio/build/xiao_esp32s3_plus/firmware.bin
+            firmware/.pio/build/xiao_esp32s3_plus/bootloader.bin
+            firmware/.pio/build/xiao_esp32s3_plus/partitions.bin
