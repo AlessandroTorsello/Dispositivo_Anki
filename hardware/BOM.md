@@ -42,30 +42,33 @@ Le spedizioni non sono incluse. Totale indicativo: **55–70 €**.
 
 ## Comprare tutto su AliExpress
 
-Non ho potuto aprire AliExpress per controllare inserzioni e prezzi esatti: i link e i prezzi qui
-sotto sono **ricerche e stime da verificare**, non inserzioni controllate. Per ogni pezzo c'è
-cosa controllare nell'inserzione prima di comprare.
+Inserzioni scelte il 7 dicembre 2026 dai risultati di ricerca di it.aliexpress.com (prezzo mostrato nella
+ricerca, IVA inclusa, spedizione **esclusa**). Le pagine dei prodotti non le ho potute aprire
+(AliExpress mostra un controllo anti-bot), quindi **prima di pagare apri ogni link e controlla
+variante, venditore e spedizione**. Il prezzo in ricerca è spesso quello della variante più economica.
 
-| Componente | Cerca su AliExpress | Controlla nell'inserzione | Stima |
+| Componente | Inserzione | Prezzo | Variante da scegliere / cosa controllare |
 |---|---|---|---|
-| XIAO ESP32-S3 **Plus** | `Seeed XIAO ESP32S3 Plus` | Che sia la **Plus** (16 MB flash, piazzole D11–D19 sul retro), meglio dallo store ufficiale Seeed. Se trovi solo la XIAO ESP32-S3 normale, vedi il ripiego sotto. | 9–14 € |
-| Display GDEY037T03 | `GDEY037T03` oppure `3.7 inch e-paper 416x240 black white` | Codice esatto **GDEY037T03**, bianco/nero, 416×240, driver **UC8253**, flat 24 pin. **Non** GDEY037Z03 (rosso), F51 (4 colori) né il Waveshare 3.7" 480×280 (driver diverso). Ideale lo store ufficiale Good Display. | 12–20 € |
-| Adattatore DESPI-C02 | `DESPI-C02` | Codice esatto **DESPI-C02**, 24 pin, stesso venditore del display se possibile (spesso c'è il bundle "display + DESPI-C02"). | 5–9 € |
-| LiPo 503450 | `503450 lipo 1000mAh` | Misure **5×34×50 mm**, 3,7 V, **con circuito di protezione (PCM)**, cavi saldati. Evita i 603450 (6 mm) se non vuoi ingrossare la scocca. | 4–8 € |
-| Tasti 12×12 | `tactile switch 12x12x4.3` | Altezza **4,3 mm** (la scocca è disegnata su questa); 4 pin THT. Lotti da 10–20 pezzi. | 1–3 € |
-| Tasti 6×6 | `tactile switch 6x6x4.3` | Altezza **4,3 mm**, 4 pin THT. Lotti da 20–100. | 1–2 € |
-| Millefori | `perfboard 2.54 single side` | Passo 2,54 mm; la tagli tu a 71×15 mm. | 1–3 € |
-| Interruttore a slitta | `SS12D00G3` | Corpo ~8,5×3,5 mm, leva 4 mm, 3 pin. | 1–2 € (lotto) |
-| Resistenze 220 kΩ | `resistor kit 1/4W` | Kit assortito (contiene 220k); utile per il futuro. | 2–4 € |
-| Condensatore 100 nF | `ceramic capacitor 104 kit` | Codice "104" = 100 nF. | 1–3 € |
-| Filo 30 AWG | `30AWG silicone wire` | Silicone, 5–6 colori. | 3–6 € |
-| Viti M2×6 | `M2x6 self tapping screw` | Autofilettanti (testa piatta o tonda), non a macchina. | 1–2 € |
-| Nastro Kapton | `kapton tape 10mm` | | 1–3 € |
-| Multimetro | `digital multimeter` | Uno base con prova continuità (bip) va benissimo. | 8–15 € |
+| Display GDEY037T03 | [https://it.aliexpress.com/item/1005005858184704.html](https://it.aliexpress.com/item/1005005858184704.html) | 15,19 € (73 venduti) | Bianco/nero 416×240, codice GDEY037T03 nel titolo. |
+| Adattatore DESPI-C02 | [https://it.aliexpress.com/item/1005013149371891.html](https://it.aliexpress.com/item/1005013149371891.html) | 7,89 € | In alternativa [questa inserzione](https://it.aliexpress.com/item/1005005858325475.html) a 21,09 € sembra essere display + adattatore insieme: se la variante include la DESPI-C02, prendi quella al posto delle due righe. |
+| XIAO ESP32-S3 **Plus** | [https://it.aliexpress.com/item/1005008785620619.html](https://it.aliexpress.com/item/1005008785620619.html) | 12,69 € (31 venduti) | Deve dire **Plus**, 16 MB flash. Alternativa: [https://it.aliexpress.com/item/1005010649670153.html](https://it.aliexpress.com/item/1005010649670153.html) a 16,59 €. |
+| LiPo 503450 1000 mAh | [https://it.aliexpress.com/item/1005013373230985.html](https://it.aliexpress.com/item/1005013373230985.html) | 10,79 € | Unica tra le prime con **protezione PCM** scritta nel titolo. Più venduta ma senza PCM dichiarata: [https://it.aliexpress.com/item/1005006344536628.html](https://it.aliexpress.com/item/1005006344536628.html) (8,69 €). |
+| Tasti 12×12×4,3 (A, B) | [https://it.aliexpress.com/item/1005011981055462.html](https://it.aliexpress.com/item/1005011981055462.html) | 3,23 € / 10 pz | Alps SKQEABA010, alti 4,3 mm. I cappucci si stampano con la scocca. |
+| Tasti 6×6×4,3 (▲ MENU ▼) | [https://it.aliexpress.com/item/32872553687.html](https://it.aliexpress.com/item/32872553687.html) | 2,51 € (358 venduti) | Variante **4,3 mm**, 4 pin. |
+| Interruttore SS12D00 | [https://it.aliexpress.com/item/1005006149267814.html](https://it.aliexpress.com/item/1005006149267814.html) | 3,69 € (153 venduti) | Variante con leva da **4 mm** (G4). |
+| Millefori | [https://it.aliexpress.com/item/1005002501036988.html](https://it.aliexpress.com/item/1005002501036988.html) | 4,29 € | Serve una scheda lunga almeno **71 mm**: prendi la variante 2×8 cm o 7×9 cm, **non** la 5×7 (70 mm, troppo corta). |
+| Resistenze 220 kΩ | [https://it.aliexpress.com/item/1005003923602966.html](https://it.aliexpress.com/item/1005003923602966.html) | 1,67 € / 100 pz | Variante **220K**. |
+| Condensatori 100 nF | [https://it.aliexpress.com/item/1005005610707847.html](https://it.aliexpress.com/item/1005005610707847.html) | 2,36 € / 100 pz | 104, 50 V, passo 2,54. |
+| Filo 30 AWG silicone | [https://it.aliexpress.com/item/1005007262452944.html](https://it.aliexpress.com/item/1005007262452944.html) | 9,89 € | Variante **30 AWG**, 5 colori. |
+| Viti M2×6 | [https://it.aliexpress.com/item/1005007654648399.html](https://it.aliexpress.com/item/1005007654648399.html) | 3,21 € (116 venduti) | Variante **M2 × 6 mm**, testa tonda. |
+| Nastro Kapton | [https://it.aliexpress.com/item/1005008288593677.html](https://it.aliexpress.com/item/1005008288593677.html) | 1,79 € (305 venduti) | Variante 10 mm. |
+| Multimetro | [https://it.aliexpress.com/item/1005010286581805.html](https://it.aliexpress.com/item/1005010286581805.html) | 18,89 € (764 venduti) | ANENG DT9205A: basta e avanza (tensione DC e continuità). |
 
-Totale stimato su AliExpress: **50–90 €**, a seconda del multimetro e dei lotti.
-Le spedizioni verso l'Italia di solito sono gratuite o di pochi euro sopra una soglia, con tempi di
-1–3 settimane: anche questi sono da verificare sul momento.
+**Totale dei prezzi in ricerca: circa 98 € con il multimetro, circa 79 € senza**, più le
+spedizioni (non visibili senza aprire le pagine). I pezzi arrivano da venditori diversi: le
+spedizioni si sommano e i tempi tipici verso l'Italia sono 1–3 settimane.
+
+Da comprare a parte se non li hai: flussante e stagno sottile (0,5 mm).
 
 ### Se la XIAO ESP32-S3 Plus non si trova
 
