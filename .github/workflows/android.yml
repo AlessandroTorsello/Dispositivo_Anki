@@ -10,6 +10,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: android
@@ -26,3 +28,19 @@ jobs:
         with:
           name: AnkiPocket-app
           path: android/app/build/outputs/apk/release/*.apk
+      # Su main pubblica l'APK in una release, così si scarica direttamente dal telefono.
+      - name: Pubblica la release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          TAG="android-v$VERSION"
+          cp app/build/outputs/apk/release/app-release.apk AnkiPocket.apk
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" AnkiPocket.apk --clobber
+          else
+            gh release create "$TAG" AnkiPocket.apk --target "$GITHUB_SHA" \
+              --title "App Android $VERSION" \
+              --notes "Scarica AnkiPocket.apk dal telefono e installalo. Istruzioni in android/README.md."
+          fi
