@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+# MathJax viene scaricato in fase di build
+app/src/main/assets/mathjax/
