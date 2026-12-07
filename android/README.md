@@ -21,9 +21,9 @@ Il dispositivo funziona offline; il telefono serve solo durante la sync (protoco
 ## Installazione
 
 1. Installa **AnkiDroid** dal Play Store e accedi ad AnkiWeb in AnkiDroid.
-2. Scarica l'APK: su GitHub, scheda **Actions** › workflow *App Android* › ultima esecuzione riuscita ›
-   artefatto `AnkiPocket-app` (è uno zip con l'APK). Installalo (serve consentire le "app da fonti sconosciute").
-   In alternativa apri la cartella `android/` con Android Studio e premi Run.
+2. Scarica l'APK dal telefono: su GitHub apri **Releases** (colonna a destra della pagina del repository),
+   ultima versione, file **`AnkiPocket.apk`**. Aprilo e installalo (Android chiede di consentire
+   l'installazione da quella app, es. Chrome). In alternativa apri la cartella `android/` con Android Studio e premi Run.
 3. Apri l'app e premi, nell'ordine:
    - **Concedi permessi** (AnkiDroid, Bluetooth, notifiche);
    - **Consenti "mostra sopra altre app"**: serve solo per far partire la sync AnkiWeb di AnkiDroid
