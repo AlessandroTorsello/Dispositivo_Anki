@@ -1,0 +1,36 @@
+name: Firmware build
+on:
+  push:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/platformio.ini') }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install platformio "esptool>=5,<6"
+      - run: pio run -d firmware -e xiao_esp32s3_plus
+      - name: Merge in un solo .bin (da flashare all'indirizzo 0x0)
+        run: |
+          B=firmware/.pio/build/xiao_esp32s3_plus
+          BOOT_APP0=$(find ~/.platformio/packages/framework-arduinoespressif32 -name boot_app0.bin | head -1)
+          python -m esptool --chip esp32s3 merge-bin -o $B/ankipocket-merged.bin \
+            --flash-mode keep --flash-freq keep --flash-size 16MB \
+            0x0 $B/bootloader.bin 0x8000 $B/partitions.bin 0xe000 $BOOT_APP0 0x10000 $B/firmware.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-xiao_esp32s3_plus
+          path: |
+            firmware/.pio/build/xiao_esp32s3_plus/ankipocket-merged.bin
+            firmware/.pio/build/xiao_esp32s3_plus/firmware.bin
+            firmware/.pio/build/xiao_esp32s3_plus/bootloader.bin
+            firmware/.pio/build/xiao_esp32s3_plus/partitions.bin
