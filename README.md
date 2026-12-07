@@ -104,8 +104,8 @@ e premi *Upload* (oppure `pio run -t upload` da terminale).
 1. Installa l'app ponte (vedi `android/README.md`), dai il permesso di accesso ad AnkiDroid e
    scegli i mazzi e il tag delle carte con immagini da escludere.
 2. Sul dispositivo tieni premuto **MENU** per 1 s: compare "Sincronizzazione".
-3. Nell'app premi "Associa / Sincronizza". Dalla seconda volta il telefono si ricollega da solo
-   appena il dispositivo entra in modalità sync.
+3. Nell'app avvia l'associazione/sincronizzazione (i passaggi esatti sono in `android/README.md`).
+   Dalla seconda volta il telefono si ricollega da solo appena il dispositivo entra in modalità sync.
 4. La prima volta tutte le carte vanno trasferite (tempo stimato 1–3 minuti per qualche centinaio di
    carte; dato non ancora misurato). Le volte successive viaggiano solo le carte nuove o modificate.
 
