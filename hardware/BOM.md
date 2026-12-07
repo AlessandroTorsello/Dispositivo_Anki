@@ -39,3 +39,46 @@ Le spedizioni non sono incluse. Totale indicativo: **55–70 €**.
 - **AnkiWeb diretto via Wi-Fi scartato**: il protocollo di sync di AnkiWeb richiede l'intera
   collezione SQLite e lo scheduler di Anki; non è realistico su un microcontrollore. Passare da
   AnkiDroid è robusto e lascia ad Anki lo scheduling vero (FSRS/SM-2).
+
+## Comprare tutto su AliExpress
+
+Inserzioni scelte il 7 dicembre 2026 dai risultati di ricerca di it.aliexpress.com (prezzo mostrato nella
+ricerca, IVA inclusa, spedizione **esclusa**). Le pagine dei prodotti non le ho potute aprire
+(AliExpress mostra un controllo anti-bot), quindi **prima di pagare apri ogni link e controlla
+variante, venditore e spedizione**. Il prezzo in ricerca è spesso quello della variante più economica.
+
+| Componente | Inserzione | Prezzo | Variante da scegliere / cosa controllare |
+|---|---|---|---|
+| Display GDEY037T03 | [https://it.aliexpress.com/item/1005005858184704.html](https://it.aliexpress.com/item/1005005858184704.html) | 15,19 € (73 venduti) | Bianco/nero 416×240, codice GDEY037T03 nel titolo. |
+| Adattatore DESPI-C02 | [https://it.aliexpress.com/item/1005013149371891.html](https://it.aliexpress.com/item/1005013149371891.html) | 7,89 € | In alternativa [questa inserzione](https://it.aliexpress.com/item/1005005858325475.html) a 21,09 € sembra essere display + adattatore insieme: se la variante include la DESPI-C02, prendi quella al posto delle due righe. |
+| XIAO ESP32-S3 **Plus** | [https://it.aliexpress.com/item/1005008785620619.html](https://it.aliexpress.com/item/1005008785620619.html) | 12,69 € (31 venduti) | Deve dire **Plus**, 16 MB flash. Alternativa: [https://it.aliexpress.com/item/1005010649670153.html](https://it.aliexpress.com/item/1005010649670153.html) a 16,59 €. |
+| LiPo 503450 1000 mAh | [https://it.aliexpress.com/item/1005013373230985.html](https://it.aliexpress.com/item/1005013373230985.html) | 10,79 € | Unica tra le prime con **protezione PCM** scritta nel titolo. Più venduta ma senza PCM dichiarata: [https://it.aliexpress.com/item/1005006344536628.html](https://it.aliexpress.com/item/1005006344536628.html) (8,69 €). |
+| Tasti 12×12×4,3 (A, B) | [https://it.aliexpress.com/item/1005011981055462.html](https://it.aliexpress.com/item/1005011981055462.html) | 3,23 € / 10 pz | Alps SKQEABA010, alti 4,3 mm. I cappucci si stampano con la scocca. |
+| Tasti 6×6×4,3 (▲ MENU ▼) | [https://it.aliexpress.com/item/32872553687.html](https://it.aliexpress.com/item/32872553687.html) | 2,51 € (358 venduti) | Variante **4,3 mm**, 4 pin. |
+| Interruttore SS12D00 | [https://it.aliexpress.com/item/1005006149267814.html](https://it.aliexpress.com/item/1005006149267814.html) | 3,69 € (153 venduti) | Variante con leva da **4 mm** (G4). |
+| Millefori | [https://it.aliexpress.com/item/1005002501036988.html](https://it.aliexpress.com/item/1005002501036988.html) | 4,29 € | Serve una scheda lunga almeno **71 mm**: prendi la variante 2×8 cm o 7×9 cm, **non** la 5×7 (70 mm, troppo corta). |
+| Resistenze 220 kΩ | [https://it.aliexpress.com/item/1005003923602966.html](https://it.aliexpress.com/item/1005003923602966.html) | 1,67 € / 100 pz | Variante **220K**. |
+| Condensatori 100 nF | [https://it.aliexpress.com/item/1005005610707847.html](https://it.aliexpress.com/item/1005005610707847.html) | 2,36 € / 100 pz | 104, 50 V, passo 2,54. |
+| Filo 30 AWG silicone | [https://it.aliexpress.com/item/1005007262452944.html](https://it.aliexpress.com/item/1005007262452944.html) | 9,89 € | Variante **30 AWG**, 5 colori. |
+| Viti M2×6 | [https://it.aliexpress.com/item/1005007654648399.html](https://it.aliexpress.com/item/1005007654648399.html) | 3,21 € (116 venduti) | Variante **M2 × 6 mm**, testa tonda. |
+| Nastro Kapton | [https://it.aliexpress.com/item/1005008288593677.html](https://it.aliexpress.com/item/1005008288593677.html) | 1,79 € (305 venduti) | Variante 10 mm. |
+| Multimetro | [https://it.aliexpress.com/item/1005010286581805.html](https://it.aliexpress.com/item/1005010286581805.html) | 18,89 € (764 venduti) | ANENG DT9205A: basta e avanza (tensione DC e continuità). |
+
+**Totale dei prezzi in ricerca: circa 98 € con il multimetro, circa 79 € senza**, più le
+spedizioni (non visibili senza aprire le pagine). I pezzi arrivano da venditori diversi: le
+spedizioni si sommano e i tempi tipici verso l'Italia sono 1–3 settimane.
+
+Da comprare a parte se non li hai: flussante e stagno sottile (0,5 mm).
+
+### Se la XIAO ESP32-S3 Plus non si trova
+
+Va bene anche la **XIAO ESP32-S3** normale (stesse dimensioni, stessa scocca), con tre differenze:
+
+- compila e carica il firmware con l'ambiente `xiao_esp32s3` invece di `xiao_esp32s3_plus`;
+- la normale non ha il pin per leggere la batteria (i suoi 11 pin sono tutti occupati da display e
+  tasti): imposta `#define PIN_VBAT -1` in `firmware/src/config.h` e non montare il partitore. La
+  percentuale della batteria non verrà mostrata;
+- ha 8 MB di flash (circa 700 carte invece di circa 2000) e carica a 50 mA (circa il doppio del tempo).
+
+Evita invece le "ESP32-S3 SuperMini" generiche: misure e pin diversi, quindi andrebbero cambiati
+scocca e firmware.
